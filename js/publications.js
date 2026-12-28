@@ -42,6 +42,7 @@ async function loadPublications() {
             content.textContent = post.content || "";
 
             article.append(title, content);
+await addPostInteractions(article, post.id);
             container.appendChild(article);
         });
 
