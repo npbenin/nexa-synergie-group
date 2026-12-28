@@ -47,3 +47,40 @@ if (signupForm) {
         }
     });
 }
+// CONNEXION DES UTILISATEURS
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const message = document.getElementById("login-message");
+        const button = loginForm.querySelector("button");
+
+        message.textContent = "Connexion en cours...";
+        button.disabled = true;
+
+        try {
+            const { data, error } =
+                await supabaseClient.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+            if (error) throw error;
+
+            message.textContent = "Connexion réussie !";
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+            message.textContent = "Erreur : " + error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
