@@ -1,4 +1,5 @@
-// INSCRIPTION DES UTILISATEURS
+
+// INSCRIPTION ET CONNEXION
 
 const signupForm = document.getElementById("signup-form");
 
@@ -9,45 +10,34 @@ if (signupForm) {
         const name = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
-
         const message = document.getElementById("signup-message");
-        const button = signupForm.querySelector("button");
 
         message.textContent = "Création du compte en cours...";
-        button.disabled = true;
 
         try {
             const { data, error } = await supabaseClient.auth.signUp({
-                email: email,
-                password: password,
+                email,
+                password,
                 options: {
-                    data: {
-                        display_name: name
-                    }
+                    data: { display_name: name }
                 }
             });
 
-            if (error) {
-                throw error;
-            }
+            if (error) throw error;
 
             if (data.session) {
-                message.textContent = "Compte créé avec succès !";
+                window.location.href = "profil.html";
             } else {
                 message.textContent =
-                    "Compte créé ! Vérifiez votre boîte e-mail pour confirmer votre inscription.";
+                    "Compte créé ! Vérifie ton adresse e-mail pour confirmer ton inscription.";
             }
-
-            signupForm.reset();
 
         } catch (error) {
             message.textContent = "Erreur : " + error.message;
-        } finally {
-            button.disabled = false;
         }
     });
 }
-// CONNEXION DES UTILISATEURS
+
 
 const loginForm = document.getElementById("login-form");
 
@@ -57,12 +47,9 @@ if (loginForm) {
 
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
-
         const message = document.getElementById("login-message");
-        const button = loginForm.querySelector("button");
 
         message.textContent = "Connexion en cours...";
-        button.disabled = true;
 
         try {
             const { data, error } =
@@ -75,12 +62,10 @@ if (loginForm) {
 
             message.textContent = "Connexion réussie !";
 
-            window.location.href = "index.html";
+            window.location.href = "profil.html";
 
         } catch (error) {
             message.textContent = "Erreur : " + error.message;
-        } finally {
-            button.disabled = false;
         }
     });
 }
