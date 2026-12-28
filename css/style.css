@@ -307,3 +307,20 @@ footer {
     background: #f8f7f4;
     border-left: 3px solid #c9a44c;
 }
+.post-action {
+    display: inline-block;
+    background: #101010;
+    color: #ffffff;
+    padding: 11px 16px;
+    margin: 12px 8px 0 0;
+    border: 1px solid #c9a44c;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.post-action:hover {
+    background: #c9a44c;
+    color: #101010;
+}
