@@ -1,3 +1,4 @@
+
 // CHARGEMENT DES PUBLICATIONS
 
 async function loadPublications() {
@@ -23,10 +24,11 @@ async function loadPublications() {
             return;
         }
 
-        posts.forEach(post => {
+        for (const post of posts) {
             const article = document.createElement("article");
             article.className = "post-card";
 
+            // IMAGE
             if (post.image_url) {
                 const image = document.createElement("img");
                 image.src = post.image_url;
@@ -35,6 +37,7 @@ async function loadPublications() {
                 article.appendChild(image);
             }
 
+            // TITRE ET CONTENU
             const title = document.createElement("h3");
             title.textContent = post.title || "Sans titre";
 
@@ -43,53 +46,56 @@ async function loadPublications() {
 
             article.append(title, content);
 
-// Bouton de téléchargement
-if (post.image_url) {
-    const downloadLink = document.createElement("a");
-    downloadLink.textContent = "Télécharger l'image";
-    downloadLink.className = "post-action";
+            // TÉLÉCHARGEMENT
+            if (post.image_url) {
+                const downloadLink = document.createElement("a");
+                downloadLink.textContent = "Télécharger l'image";
+                downloadLink.className = "post-action";
 
-    const downloadUrl = new URL(post.image_url);
-    downloadUrl.searchParams.set("download", "");
+                const downloadUrl = new URL(post.image_url);
+                downloadUrl.searchParams.set("download", "");
 
-    downloadLink.href = downloadUrl.toString();
-    downloadLink.setAttribute("download", "");
-    downloadLink.target = "_blank";
-    downloadLink.rel = "noopener";
+                downloadLink.href = downloadUrl.toString();
+                downloadLink.setAttribute("download", "");
+                downloadLink.target = "_blank";
+                downloadLink.rel = "noopener";
 
-    article.appendChild(downloadLink);
-}
+                article.appendChild(downloadLink);
+            }
 
-// Bouton de partage
-const shareButton = document.createElement("button");
-shareButton.textContent = "Partager";
-shareButton.className = "post-action";
+            // PARTAGE
+            const shareButton = document.createElement("button");
+            shareButton.textContent = "Partager";
+            shareButton.className = "post-action";
 
-shareButton.addEventListener("click", async () => {
-    const shareData = {
-        title: post.title || "NEXA SYNERGIE GROUP",
-        text: post.content || "Découvrez cette publication.",
-        url: post.image_url || window.location.href
-    };
+            shareButton.addEventListener("click", async () => {
+                const shareData = {
+                    title: post.title || "NEXA SYNERGIE GROUP",
+                    text: post.content || "Découvrez cette publication.",
+                    url: post.image_url || window.location.href
+                };
 
-    try {
-        if (navigator.share) {
-            await navigator.share(shareData);
-        } else {
-            await navigator.clipboard.writeText(shareData.url);
-            alert("Lien copié ! Vous pouvez le partager.");
-        }
-    } catch (error) {
-        if (error.name !== "AbortError") {
-            alert("Impossible de partager cette publication.");
-        }
-    }
-});
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        await navigator.clipboard.writeText(shareData.url);
+                        alert("Lien copié !");
+                    }
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        alert("Impossible de partager.");
+                    }
+                }
+            });
 
-article.appendChild(shareButton);
-await addPostInteractions(article, post.id);
+            article.appendChild(shareButton);
+
+            // LIKES ET COMMENTAIRES
+            await addPostInteractions(article, post.id);
+
             container.appendChild(article);
-        });
+        }
 
     } catch (error) {
         console.error(error);
