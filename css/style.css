@@ -214,3 +214,28 @@ footer {
 .auth-card a {
     color: #a17b29;
 }
+.post-card {
+    background: white;
+    border: 1px solid #e5e1d8;
+    padding: 18px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.post-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.post-card h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+}
+
+.post-card p {
+    color: #555;
+    white-space: pre-wrap;
+}
