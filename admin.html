@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - NEXA SYNERGIE GROUP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">NEXA <span>SYNERGIE GROUP</span></div>
+    <nav>
+        <a href="index.html">Voir le site</a>
+        <a href="#" id="logout">Déconnexion</a>
+    </nav>
+</header>
+
+<main class="admin-section">
+    <h1>Espace d'administration</h1>
+    <p>Créer une nouvelle publication.</p>
+
+    <form id="post-form" class="admin-form">
+        <label for="title">Titre de la publication</label>
+        <input type="text" id="title" required>
+
+        <label for="content">Texte ou pensée</label>
+        <textarea id="content" rows="5"></textarea>
+
+        <label for="image">Image de publication</label>
+        <input type="file" id="image" accept="image/*" required>
+
+        <label class="publish-option">
+            <input type="checkbox" id="published" checked>
+            Publier immédiatement
+        </label>
+
+        <button type="submit" class="btn">Publier</button>
+        <p id="admin-message"></p>
+    </form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
