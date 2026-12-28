@@ -42,6 +42,51 @@ async function loadPublications() {
             content.textContent = post.content || "";
 
             article.append(title, content);
+
+// Bouton de téléchargement
+if (post.image_url) {
+    const downloadLink = document.createElement("a");
+    downloadLink.textContent = "Télécharger l'image";
+    downloadLink.className = "post-action";
+
+    const downloadUrl = new URL(post.image_url);
+    downloadUrl.searchParams.set("download", "");
+
+    downloadLink.href = downloadUrl.toString();
+    downloadLink.setAttribute("download", "");
+    downloadLink.target = "_blank";
+    downloadLink.rel = "noopener";
+
+    article.appendChild(downloadLink);
+}
+
+// Bouton de partage
+const shareButton = document.createElement("button");
+shareButton.textContent = "Partager";
+shareButton.className = "post-action";
+
+shareButton.addEventListener("click", async () => {
+    const shareData = {
+        title: post.title || "NEXA SYNERGIE GROUP",
+        text: post.content || "Découvrez cette publication.",
+        url: post.image_url || window.location.href
+    };
+
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(shareData.url);
+            alert("Lien copié ! Vous pouvez le partager.");
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            alert("Impossible de partager cette publication.");
+        }
+    }
+});
+
+article.appendChild(shareButton);
 await addPostInteractions(article, post.id);
             container.appendChild(article);
         });
