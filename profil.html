@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon profil - NEXA SYNERGIE GROUP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h2>NEXA SYNERGIE GROUP</h2>
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="profil.html">Mon profil</a>
+        <a href="admin.html" id="admin-link" hidden>Administration</a>
+        <button id="logout">Déconnexion</button>
+    </nav>
+</header>
+
+<main class="auth-section">
+    <section class="auth-card">
+        <h1>Mon profil</h1>
+
+        <p><strong>Nom :</strong> <span id="profile-name">Chargement...</span></p>
+        <p><strong>Email :</strong> <span id="profile-email"></span></p>
+        <p><strong>Rôle :</strong> <span id="profile-role"></span></p>
+
+        <p id="profile-message"></p>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/profil.js"></script>
+
+</body>
+</html>
