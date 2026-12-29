@@ -30,6 +30,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 75px;
 }
 
 body {
@@ -86,7 +87,6 @@ a:active {
     width: 100%;
     min-height: 60px;
     padding: 8px 3%;
-
     gap: 15px;
 
     background: rgba(255, 255, 255, .97);
@@ -115,39 +115,26 @@ a:active {
     letter-spacing: 1px;
 }
 
+/* NAVIGATION ORDINATEUR */
 
-    .site-nav {
-        display: none;
+.site-nav {
+    order: 2;
 
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    gap: 22px;
 
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
+    position: static;
+    width: auto;
+    max-width: none;
 
-        padding: 12px 15px;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 5px;
-
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-top: none;
-        border-radius: 0 0 10px 10px;
-
-        box-shadow: 0 10px 20px rgba(0, 0, 0, .10);
-        z-index: 1001;
-    }
-
-    .site-nav.open {
-        display: flex;
-        animation: menuAppear .2s ease;
-    }
-
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
 
 .site-nav .nav-link {
     display: inline-block;
@@ -169,6 +156,11 @@ a:active {
     border-radius: 6px;
 }
 
+.site-nav .nav-register:hover {
+    background: var(--light-gold);
+    color: #171717;
+}
+
 .site-nav .nav-logout {
     width: auto;
     padding: 8px 12px;
@@ -188,6 +180,8 @@ a:active {
     box-shadow: none;
     transform: none;
 }
+
+/* COMMANDES DE L'EN-TÊTE */
 
 .header-controls {
     order: 3;
@@ -1010,11 +1004,20 @@ body.dark-mode .nav-toggle {
     border-color: #555;
 }
 
+/* MENU MOBILE EN MODE SOMBRE */
+
+body.dark-mode .site-nav {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
 /* =========================================
    RESPONSIVE : TABLETTES ET TELEPHONES
 ========================================= */
 
 @media (max-width: 760px) {
+
+    /* EN-TÊTE */
 
     .main-header {
         min-height: 58px;
@@ -1058,7 +1061,8 @@ body.dark-mode .nav-toggle {
         display: inline-flex;
     }
 
-    
+    /* MENU HAMBURGER */
+
     .site-nav {
         display: none;
 
@@ -1091,12 +1095,6 @@ body.dark-mode .nav-toggle {
         animation: menuAppear .2s ease;
     }
 
-
-    .site-nav.open {
-        display: flex;
-        animation: menuAppear .2s ease;
-    }
-
     .site-nav .nav-link {
         display: block;
         padding: 10px 12px;
@@ -1113,6 +1111,8 @@ body.dark-mode .nav-toggle {
         text-align: left;
     }
 
+    /* HERO */
+
     .hero {
         min-height: auto;
         padding: 55px 20px;
@@ -1126,6 +1126,8 @@ body.dark-mode .nav-toggle {
         font-size: 15px;
     }
 
+    /* PUBLICATIONS */
+
     .publications {
         padding: 40px 18px;
     }
@@ -1138,6 +1140,8 @@ body.dark-mode .nav-toggle {
         gap: 18px;
     }
 
+    /* FORMULAIRES ET PROFIL */
+
     .auth-card,
     .admin-form,
     .profile-card {
@@ -1148,6 +1152,10 @@ body.dark-mode .nav-toggle {
         padding: 30px 15px;
     }
 }
+
+/* =========================================
+   PETITS TELEPHONES
+========================================= */
 
 @media (max-width: 480px) {
 
@@ -1194,6 +1202,7 @@ body.dark-mode .nav-toggle {
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
