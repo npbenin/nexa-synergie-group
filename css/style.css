@@ -1,4 +1,4 @@
-
+il
 /* =========================================
    NEXA SYNERGIE GROUP
    DESIGN PREMIUM 3D
@@ -1499,3 +1499,42 @@ body.dark-mode .nav-toggle {
         text-align: left;
     }
 }
+
+/* AJUSTEMENT DE L'EN-TÊTE NEXA */
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.main-header .logo {
+    margin-right: auto;
+    flex-shrink: 0;
+    font-size: 17px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.main-header .logo span {
+    font-size: 12px;
+}
+
+.main-header .site-nav {
+    margin-left: auto;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.main-header .header-controls {
+    order: 3;
+    flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+    .main-header .site-nav {
+        margin-left: 0;
+    }
+}
+
