@@ -1538,3 +1538,52 @@ body.dark-mode .nav-toggle {
     }
 }
 
+
+/* POSITIONNEMENT FINAL DE L'EN-TÊTE */
+
+header.main-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    padding-left: 2% !important;
+    padding-right: 2% !important;
+    gap: 12px !important;
+}
+
+/* Nom de l'entreprise complètement à gauche */
+header.main-header > .logo {
+    order: 1 !important;
+    margin: 0 auto 0 0 !important;
+    flex-shrink: 0 !important;
+    font-size: 15px !important;
+    letter-spacing: 1px !important;
+    text-align: left !important;
+}
+
+header.main-header > .logo span {
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+}
+
+/* Menu repoussé vers la droite */
+header.main-header > .site-nav {
+    order: 2 !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+    justify-content: flex-end !important;
+}
+
+/* Boutons de l'en-tête */
+header.main-header > .header-controls {
+    order: 3 !important;
+    flex-shrink: 0 !important;
+}
+
+@media (max-width: 760px) {
+    header.main-header {
+        padding-left: 4% !important;
+        padding-right: 4% !important;
+    }
+}
