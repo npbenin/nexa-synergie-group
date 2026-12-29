@@ -1470,3 +1470,32 @@ body.dark-mode .nav-toggle {
     color: #fff;
     border-color: #555;
 }
+
+/* BOUTON DECONNEXION DANS LE MENU */
+
+.site-nav .nav-logout {
+    width: auto;
+    padding: 9px 13px;
+    margin: 0;
+    background: transparent;
+    color: #b33b3b;
+    border: 1px solid rgba(179,59,59,.3);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.site-nav .nav-logout:hover {
+    background: rgba(179,59,59,.08);
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+    .site-nav .nav-logout {
+        width: 100%;
+        text-align: left;
+    }
+}
