@@ -1266,3 +1266,143 @@ body.dark-mode .site-nav {
     outline: 2px solid #d6b45c;
     outline-offset: 3px;
 }
+
+/* =====================================
+   INTERACTIONS DES PUBLICATIONS
+===================================== */
+
+.post-interactions {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(180, 180, 180, 0.25);
+}
+
+/* BOUTON J'AIME */
+
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.like-button:hover {
+    background: rgba(214, 180, 92, 0.12);
+    transform: scale(1.04);
+}
+
+.like-heart {
+    font-size: 25px;
+    line-height: 1;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.like-button.liked .like-heart {
+    color: #e0445a;
+}
+
+.like-button:active .like-heart {
+    transform: scale(1.25);
+}
+
+.like-count {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* COMMENTAIRES */
+
+.comments-title {
+    margin: 18px 0 10px;
+    font-size: 16px;
+    color: inherit;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.comment-item {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.10);
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+/* FORMULAIRE DE COMMENTAIRE */
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px;
+    border: 1px solid rgba(150, 150, 150, 0.4);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #d6b45c;
+}
+
+/* BOUTON COMMENTER */
+
+.comment-button {
+    align-self: flex-start;
+    padding: 9px 16px;
+    border: 1px solid #d6b45c;
+    border-radius: 6px;
+    background: #242424;
+    color: #d6b45c;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.comment-button:hover {
+    background: #d6b45c;
+    color: #171717;
+}
+
+.like-button:disabled,
+.comment-button:disabled,
+.post-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 600px) {
+    .post-action,
+    .comment-button {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .comment-form textarea {
+        font-size: 14px;
+    }
+}
