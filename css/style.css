@@ -774,3 +774,367 @@ img {
         transition-duration: .01ms !important;
     }
 }
+
+/* ==========================================
+   NEXA SYNERGIE GROUP - CORRECTIONS FINALES
+========================================== */
+
+/* LIENS SANS SOULIGNEMENT */
+
+a,
+a:hover,
+a:focus,
+a:active {
+    text-decoration: none !important;
+}
+
+nav a::after {
+    display: none !important;
+}
+
+/* THEME CLAIR PAR DEFAUT */
+
+:root {
+    --background: #f8f7f4;
+    --surface: #ffffff;
+    --text: #171717;
+    --muted: #666666;
+    --gold: #c9a44c;
+    --border: #e5e1d8;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+}
+
+header h2,
+header .logo {
+    color: #171717;
+}
+
+nav a {
+    color: #222222;
+}
+
+/* HERO */
+
+.hero {
+    background: radial-gradient(
+        circle at center,
+        rgba(201,164,76,.12),
+        transparent 65%
+    );
+}
+
+.hero h1 {
+    color: #171717;
+}
+
+.hero p {
+    color: #555555;
+}
+
+/* PUBLICATIONS */
+
+.publications {
+    background: var(--background);
+}
+
+.post-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+.post-card h3 {
+    color: #8c6b25;
+}
+
+.post-card p,
+.comments-list {
+    color: #555555;
+}
+
+.post-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.post-interactions {
+    border-top: 1px solid var(--border);
+}
+
+.post-action {
+    background: #f5f1e7;
+    color: #70551c;
+    border: 1px solid #d8bd7c;
+}
+
+/* ADMINISTRATION */
+
+.admin-section {
+    width: 100%;
+    min-height: 75vh;
+    padding: 55px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.admin-section > h1 {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+.admin-section > p {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.admin-form {
+    width: 100%;
+    max-width: 650px;
+    margin: 15px auto 0;
+    padding: clamp(20px, 5vw, 40px);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+.admin-form label {
+    display: block;
+    margin-top: 15px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.admin-form input:not([type="checkbox"]),
+.admin-form textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: #fafafa;
+    color: #171717;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+}
+
+.admin-form input[type="file"] {
+    padding: 10px;
+    font-size: 13px;
+}
+
+.admin-form input[type="checkbox"] {
+    width: auto;
+    margin: 0 8px 0 0;
+    accent-color: var(--gold);
+}
+
+.admin-form .publish-option {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-weight: normal;
+}
+
+.admin-form button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 7px;
+}
+
+#admin-message {
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* BOUTONS ET ACTIONS */
+
+button,
+.btn,
+.post-action {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #ffffff;
+    color: #666666;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE TABLETTES */
+
+@media (max-width: 768px) {
+    .admin-section {
+        padding: 40px 18px;
+    }
+
+    .admin-form {
+        max-width: 100%;
+    }
+
+    #posts-container {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 230px), 1fr)
+        );
+    }
+}
+
+/* RESPONSIVE TELEPHONES */
+
+@media (max-width: 480px) {
+    .admin-section {
+        padding: 30px 14px;
+    }
+
+    .admin-section > h1 {
+        font-size: 26px;
+    }
+
+    .admin-form {
+        padding: 20px 15px;
+    }
+
+    .admin-form button {
+        padding: 13px;
+    }
+
+    .post-card {
+        padding: 12px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions a,
+    .profile-actions button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   MODE SOMBRE
+   Active avec body.dark-mode
+========================================== */
+
+body.dark-mode {
+    --background: #080808;
+    --surface: #171717;
+    --text: #ffffff;
+    --muted: #b5b5b5;
+    --border: #37312a;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+body.dark-mode header {
+    background: rgba(8,8,8,.96);
+}
+
+body.dark-mode header h2,
+body.dark-mode header .logo,
+body.dark-mode nav a,
+body.dark-mode .hero h1,
+body.dark-mode .admin-section > h1 {
+    color: #ffffff;
+}
+
+body.dark-mode .hero p,
+body.dark-mode .admin-section > p {
+    color: #cccccc;
+}
+
+body.dark-mode .post-card,
+body.dark-mode .admin-form,
+body.dark-mode .auth-card {
+    background: var(--surface);
+    color: #ffffff;
+    border-color: var(--border);
+}
+
+body.dark-mode .post-card h3 {
+    color: var(--light-gold);
+}
+
+body.dark-mode .post-card p,
+body.dark-mode .comments-list {
+    color: #cccccc;
+}
+
+body.dark-mode .post-action {
+    background: #242424;
+    color: var(--light-gold);
+    border-color: #6c572b;
+}
+
+body.dark-mode .admin-form label {
+    color: #ffffff;
+}
+
+body.dark-mode .admin-form input:not([type="checkbox"]),
+body.dark-mode .admin-form textarea,
+body.dark-mode .auth-card input,
+body.dark-mode .auth-card textarea {
+    background: #252525;
+    color: #ffffff;
+    border-color: #555555;
+}
+
+body.dark-mode footer {
+    background: #050505;
+    color: #aaaaaa;
+}
+
+body.dark-mode .profile-card {
+    background: #171717;
+    color: #ffffff;
+}
+
+body.dark-mode .profile-heading h1,
+body.dark-mode .profile-item strong {
+    color: #ffffff;
+}
+
+body.dark-mode .profile-item {
+    background: #252525;
+}
+
+body.dark-mode .profile-item small {
+    color: #bbbbbb;
+}
