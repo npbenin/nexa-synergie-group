@@ -1587,3 +1587,50 @@ header.main-header > .header-controls {
         padding-right: 4% !important;
     }
 }
+
+/* NEXA : NOM ET MENU SUR LA MEME LIGNE SUR MOBILE */
+
+@media (max-width: 760px) {
+
+    header.main-header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 14px 16px !important;
+        min-height: 76px !important;
+    }
+
+    header.main-header > .logo {
+        order: 1 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        width: auto !important;
+        max-width: calc(100% - 125px) !important;
+        flex: 0 1 auto !important;
+        margin: 0 !important;
+        font-size: 15px !important;
+        white-space: nowrap !important;
+    }
+
+    header.main-header > .logo span {
+        font-size: 10px !important;
+        margin-left: 4px !important;
+        letter-spacing: 1px !important;
+    }
+
+    header.main-header > .header-controls {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+    }
+
+    header.main-header > .site-nav {
+        order: 3 !important;
+    }
+}
