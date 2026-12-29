@@ -8,13 +8,37 @@
 </head>
 <body>
 
-<header>
-    <div class="logo">NEXA <span>SYNERGIE GROUP</span></div>
-    <nav>
-        <a href="index.html">Accueil</a>
-        <a href="inscription.html">Inscription</a>
+
+<header class="main-header">
+    <a href="index.html" class="logo">
+        NEXA <span>SYNERGIE GROUP</span>
+    </a>
+
+    <div class="header-controls">
+        <button type="button" id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Changer de thème"
+            title="Changer de thème">
+            <span id="theme-icon">☾</span>
+        </button>
+
+        <button type="button" id="nav-toggle"
+            class="nav-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <nav id="site-nav" class="site-nav">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="inscription.html" class="nav-link">Inscription</a>
     </nav>
 </header>
+
 
 <main class="auth-section">
     <div class="auth-card">
