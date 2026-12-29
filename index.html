@@ -1,30 +1,89 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="NEXA SYNERGIE GROUP - Un espace de pensées, citations et inspirations.">
+
     <title>NEXA SYNERGIE GROUP</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">
+    <!-- NAVIGATION PRINCIPALE -->
+
+    <header class="main-header">
+
+        <a href="index.html" class="logo">
             NEXA <span>SYNERGIE GROUP</span>
+        </a>
+
+        <div class="header-controls">
+
+            <!-- THEME CLAIR / SOMBRE -->
+            <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-label="Changer de thème"
+                title="Changer de thème"
+            >
+                <span id="theme-icon">☾</span>
+            </button>
+
+            <!-- MENU MOBILE -->
+            <button
+                type="button"
+                id="nav-toggle"
+                class="nav-toggle"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="site-nav"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
         </div>
 
-        <nav id="site-nav">
-    <a href="index.html">Accueil</a>
-    <a href="#publications">Publications</a>
-    <a href="connexion.html">Connexion</a>
-    <a href="inscription.html">Inscription</a>
-</nav>
+        <!-- LIENS DE NAVIGATION -->
+        <nav id="site-nav" class="site-nav">
+
+            <a href="index.html" class="nav-link">
+                Accueil
+            </a>
+
+            <a href="#publications" class="nav-link">
+                Publications
+            </a>
+
+            <a href="connexion.html" class="nav-link">
+                Connexion
+            </a>
+
+            <a href="inscription.html" class="nav-link nav-register">
+                Inscription
+            </a>
+
+        </nav>
+
     </header>
 
+
+    <!-- CONTENU PRINCIPAL -->
+
     <main>
+
         <section class="hero">
-            <p class="subtitle">BIENVENUE CHEZ NEXA SYNERGIE GROUP</p>
+
+            <p class="subtitle">
+                BIENVENUE CHEZ NEXA SYNERGIE GROUP
+            </p>
 
             <h1>
                 Les pensées qui inspirent.
@@ -36,27 +95,57 @@
                 qui donnent du sens à chaque instant.
             </p>
 
-            <a href="#publications" class="btn">Découvrir les publications</a>
+            <a href="#publications" class="btn">
+                Découvrir les publications
+            </a>
+
         </section>
+
+
+        <!-- PUBLICATIONS -->
 
         <section id="publications" class="publications">
+
             <h2>Nos publications</h2>
-            <p>Retrouvez ici nos citations, pensées et inspirations.</p>
+
+            <p>
+                Retrouvez ici nos citations, pensées et inspirations.
+            </p>
 
             <div id="posts-container">
-                <!-- Les publications seront chargées depuis Supabase -->
+                <!-- Publications chargées depuis Supabase -->
             </div>
+
         </section>
+
     </main>
 
+
+    <!-- PIED DE PAGE -->
+
     <footer>
-        <p>&copy; 2026 NEXA SYNERGIE GROUP. Tous droits réservés.</p>
+
+        <p>
+            &copy; 2026 NEXA SYNERGIE GROUP.
+            Tous droits réservés.
+        </p>
+
     </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/interactions.js"></script>
-<script src="js/publications.js"></script>
-<script src="js/navigation.js"></script>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/config.js"></script>
+
+    <script src="js/interactions.js"></script>
+
+    <script src="js/publications.js"></script>
+
+    <script src="js/theme.js"></script>
+
+    <script src="js/navigation.js"></script>
+
 </body>
 </html>
