@@ -87,14 +87,4 @@
             }
         });
     }
-
-    const logout = document.getElementById("logout");
-
-    if (logout) {
-        logout.addEventListener("click", async (event) => {
-            event.preventDefault();
-            await supabaseClient.auth.signOut();
-            window.location.href = "connexion.html";
-        });
-    }
 })();
