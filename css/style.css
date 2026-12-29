@@ -324,3 +324,62 @@ footer {
     background: #c9a44c;
     color: #101010;
 }
+
+/* ESPACE PROFIL NEXA */
+
+.profile-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 560px;
+    padding: 45px 35px;
+    border: 1px solid #c9a44c;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card h1 {
+    color: #101010;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #c9a44c;
+}
+
+.profile-card p {
+    background: #f8f7f4;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 5px;
+    color: #444;
+    overflow-wrap: anywhere;
+}
+
+.profile-card strong {
+    color: #101010;
+}
+
+.profile-card button,
+#nav-logout {
+    background: #101010;
+    color: #ffffff;
+    border: 1px solid #c9a44c;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-card button:hover,
+#nav-logout:hover {
+    background: #c9a44c;
+    color: #101010;
+}
+
+#site-nav {
+    align-items: center;
+}
+
+#site-nav button {
+    font: inherit;
+}
