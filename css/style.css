@@ -1234,3 +1234,35 @@ body.dark-mode .site-nav {
     border-color: var(--gold);
     transform: translateY(-2px);
 }
+/* RESTAURATION DES BOUTONS DES PUBLICATIONS */
+
+.post-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    margin: 10px 8px 5px 0;
+    background: #242424;
+    color: #d6b45c;
+    border: 1px solid #d6b45c;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.post-action:hover {
+    background: #d6b45c;
+    color: #171717;
+    transform: translateY(-2px);
+}
+
+.post-action:focus-visible {
+    outline: 2px solid #d6b45c;
+    outline-offset: 3px;
+}
